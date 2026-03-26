@@ -1,0 +1,26 @@
+# Settings to manage and configure a Firebase App Hosting backend.
+# https://firebase.google.com/docs/app-hosting/configure
+
+# Specifies the Next.js framework build preset.
+# This is required for App Hosting to correctly build and deploy Next.js apps.
+buildPreset: nextjs
+
+# The following build and serve commands are required for App Hosting to correctly build and deploy Next.js apps.
+build:
+  command: 'npm run build'
+serve:
+  command: 'npm run start'
+
+runConfig:
+  # Increase this value if you'd like to automatically spin up
+  # more instances in response to increased traffic.
+  maxInstances: 1
+
+# Add the following to grant the Service Account User role to the App Hosting service runner
+# This is required for the Admin SDK to work correctly
+iam:
+  serviceAccount: 'app-hosting-run'
+  roles:
+    - 'roles/iam.serviceAccountUser'
+    - 'roles/firebaseauth.admin' # Required to manage users (e.g., delete them)
+    - 'roles/firebase.authViewer' # Required to view user data (e.g., list users)
